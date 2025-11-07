@@ -1,4 +1,4 @@
-## api-test-bank - React + Vite
+## task-manager - React + Vite
 
 React-приложение с использованием TypeScript, Redux и Bootstrap для ведения списка задач (Менеджер задач). 
 Приложение можно запускать локально для разработки или через Docker с помощью docker-compose.
