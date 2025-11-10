@@ -1,14 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { SortOrder } from "../../../shared/config/constants";
 import { Task } from "./task";
-
-interface TasksState {
-  items: Task[];
-  favorites: Task[];
-  search: string;
-  page: number;
-  sort: SortOrder;
-}
+import { TasksState } from "./tasksState";
 
 const initialState: TasksState = {
   items: [],

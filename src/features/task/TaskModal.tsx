@@ -13,7 +13,7 @@ export default function TaskModal({ task, show, onClose, onRemove }: Props) {
   return (
     <Modal show={show} onHide={onClose}>
       <Modal.Header closeButton>
-        <Modal.Title className="post-title uppercase">{task.title}</Modal.Title>
+        <Modal.Title className="post-title">{task.title} от {task.date}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <p>{task.body}</p>

@@ -45,12 +45,12 @@ export default function Toolbar({
         <Button
           variant="outline"
           className="p-0 border-0"
-          title={`Сортировать по ${
-            sort !== SortOrder.DATE_DESC ? "алфавиту" : "обратному алфавиту"
+          title={`Сортировать от ${
+            sort !== SortOrder.DATE_DESC ? "поздних записей" : "ранних записей"
           }`}
           onClick={onSortToggle}
         >
-          <i className={`bi bi-sort-alpha-down${sort === SortOrder.DATE_DESC ? "-alt" : ""} icon-lg`}></i>
+          <i className={`bi bi-sort-down${sort === SortOrder.DATE_DESC ? "" : "-alt"} icon-lg`}></i>
         </Button>
         {sort !== "default" && (
           <Button

@@ -31,15 +31,9 @@ export default function AddTaskModal({
 }: Props) {
   const isEdit = Boolean(selectedTask);
   useEffect(() => {
-    if (selectedTask) {
-      onChangeTitle(selectedTask?.title);
-      onChangeBody(selectedTask?.body);
-      onChangeDate(selectedTask?.date);
-    } else {
-      onChangeTitle("");
-      onChangeBody("")
-      onChangeDate(new Date().toISOString().split('T')[0]);
-    }
+    onChangeTitle(selectedTask ? selectedTask.title : "");
+    onChangeBody(selectedTask ? selectedTask.body : "");
+    onChangeDate(selectedTask ? selectedTask.date : new Date().toISOString().split('T')[0]);
   }, [selectedTask])
   return (
     <Modal show={show} onHide={onClose}>
