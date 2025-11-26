@@ -90,9 +90,6 @@ export const TaskListPage = () => {
           setShowDelModal(true);
         }}
       />
-      {items.length === 0 && (
-        <p className="text-center text-muted">Задач нет</p>
-      )}
 
       <ScrollToTopButton visible={showScrollTop} onClick={scrollToTop} />
 

@@ -1,6 +1,8 @@
-import { Badge, Button, ListGroup } from "react-bootstrap";
+import { useState } from "react";
+import { Button, ListGroup } from "react-bootstrap";
 import { Task } from "../../entities/task/model/task";
-import { Priority } from "../../shared/config/constants";
+import { getDeadlineStatus } from "../../shared/date/getDeadlineStatus";
+import BadgeGroup from "./BadgeGroup";
 
 interface Props {
   task: Task;
@@ -19,35 +21,15 @@ export default function Tasktem({
   onDelete,
   onEdit,
 }: Props) {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <ListGroup.Item className="task-item border">
       <div className="task-header">
         <div className="task-title-container">
-          <h5 className="task-title uppercase" style={{ maxWidth: "300px" }}>
+          <h3 className="task-title" style={{ maxWidth: "300px" }}>
             {task.title}
-          </h5>
-          <div className="badge-container">
-            <Badge
-              bg={
-                task.priority === Priority.HIGH
-                  ? "danger"
-                  : task.priority === Priority.MEDIUM
-                  ? "warning"
-                  : "success"
-              }
-            >
-              <h6 className="m-0">{task.priority}</h6>
-            </Badge>
-            <Badge bg={task.isComplete ? "success" : "warning"}>
-              <h6 className="m-0">{task.isComplete ? "Закрыта" : "Открыта"}</h6>
-            </Badge>
-            <Badge bg={"success"}>
-              {/*Зависимость цвета бэйджа от времени до дедлайна*/}
-              <h6 className="m-0">
-                До {new Date(task.deadlineDate).toLocaleDateString("ru-RU")}
-              </h6>
-            </Badge>
-          </div>
+          </h3>
+          <BadgeGroup task={task} />
         </div>
         <div className="button-panel border">
           <Button
@@ -64,8 +46,11 @@ export default function Tasktem({
           </Button>
         </div>
       </div>
-      <div className="d-flex">
-        <p className="m-0">{task.body}</p>
+      <div
+        className={`task-body ${!isOpen ? "folded" : ""}`}
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <p className={`m-0 lead ${!isOpen ? "text-muted" : ""}`}>{task.body}</p>
       </div>
       <div className="task-footer">
         <Button

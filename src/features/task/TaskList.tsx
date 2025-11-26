@@ -1,3 +1,4 @@
+import { Tab, Tabs } from "react-bootstrap";
 import { Task } from "../../entities/task/model/task";
 import TaskListColumn from "./TaskListColumn";
 
@@ -20,24 +21,41 @@ export default function TaskList({
 }: Props) {
   return (
     <div className="task-list">
-      <TaskListColumn
-        title="Незавершенные задачи"
-        tasks={tasks.filter((task) => !task.isComplete)}
-        favorites={favorites}
-        onToggleFavorite={onToggleFavorite}
-        onToggleComplete={onToggleComplete}
-        onEdit={onEdit}
-        onDelete={onDelete}
-      />
-      <TaskListColumn
-        title="Завершенные задачи"
-        tasks={tasks.filter((task) => task.isComplete)}
-        favorites={favorites}
-        onToggleFavorite={onToggleFavorite}
-        onToggleComplete={onToggleComplete}
-        onEdit={onEdit}
-        onDelete={onDelete}
-      />
+      <Tabs className="task-tabs nav-fill">
+        <Tab eventKey={"all"} title="Все">
+          <TaskListColumn
+            title="Незавершенные задачи"
+            tasks={tasks}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
+            onToggleComplete={onToggleComplete}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        </Tab>
+        <Tab eventKey={"incompleted"} title="Незавершенные">
+          <TaskListColumn
+            title="Незавершенные задачи"
+            tasks={tasks.filter((task) => !task.isComplete)}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
+            onToggleComplete={onToggleComplete}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        </Tab>
+        <Tab eventKey={"completed"} title="Завершенные">
+          <TaskListColumn
+            title="Завершенные задачи"
+            tasks={tasks.filter((task) => task.isComplete)}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
+            onToggleComplete={onToggleComplete}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        </Tab>
+      </Tabs>
     </div>
   );
 }

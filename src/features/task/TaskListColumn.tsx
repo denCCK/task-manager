@@ -23,10 +23,10 @@ export default function TaskListColumn({
 }: Props) {
   return (
     <div className="task-list-col-container">
-      <h3 className="m-0">{title}</h3>
+      {/* <h3 className="m-0">{title}</h3> */}
       <ListGroup className="task-list-col">
         {tasks.length === 0 ? (
-          <h5>Нет задач</h5>
+          <h3 className="text-center text-muted">Нет задач</h3>
         ) : (
           tasks.map((task) => (
             <Tasktem
