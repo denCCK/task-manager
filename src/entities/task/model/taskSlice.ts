@@ -6,6 +6,7 @@ import { TasksState } from "./tasksState";
 const initialState: TasksState = {
   items: [],
   favorites: [],
+  deleted: [],
   search: "",
   page: 1,
   sort: SortOrder.DEFAULT,
@@ -37,6 +38,20 @@ const tasksSlice = createSlice({
       state.favorites = exists
         ? state.favorites.filter((item) => item.id !== action.payload.id)
         : [...state.favorites, action.payload];
+    },
+    toggleDeleted: (state, action: PayloadAction<Task>) => {
+      const exists = state.deleted.find(
+        (item) => item.id === action.payload.id
+      );
+      if (exists) {
+        state.deleted = state.deleted.filter(
+          (item) => item.id !== action.payload.id
+        );
+        addTask(action.payload);
+      } else {
+        state.deleted = [...state.deleted, action.payload];
+        deleteTask(action.payload.id);
+      }
     },
     setSort: (state, action: PayloadAction<SortOrder>) => {
       state.sort = action.payload;

@@ -20,8 +20,12 @@ export const TaskListPage = () => {
     setTitle,
     body,
     setBody,
-    date,
-    setDate,
+    deadlineDate,
+    setDeadlineDate,
+    priority,
+    setPriority,
+    isComplete,
+    setIsComplete,
     selectedTask,
     setSelectedTask,
     showAddModal,
@@ -38,7 +42,9 @@ export const TaskListPage = () => {
     handleSortToggle,
     handleSortClear,
   } = useTasks();
-  const { showScrollTop, scrollToTop } = useInfiniteScroll({onLoadMore: () => console.log("up")});
+  const { showScrollTop, scrollToTop } = useInfiniteScroll({
+    onLoadMore: () => console.log("up"),
+  });
   useFavoritesSync();
   useTasksSync();
   return (
@@ -65,6 +71,16 @@ export const TaskListPage = () => {
         tasks={items}
         favorites={favorites}
         onToggleFavorite={toggleFav}
+        onToggleComplete={(task) => {
+          handleEditTask(
+            task.id,
+            task.title,
+            task.body,
+            task.deadlineDate,
+            task.priority,
+            !task.isComplete
+          );
+        }}
         onEdit={(task) => {
           setSelectedTask(task);
           setShowAddModal(true);
@@ -74,7 +90,9 @@ export const TaskListPage = () => {
           setShowDelModal(true);
         }}
       />
-      {items.length === 0 && <p className="text-center text-muted">Задач нет</p>}
+      {items.length === 0 && (
+        <p className="text-center text-muted">Задач нет</p>
+      )}
 
       <ScrollToTopButton visible={showScrollTop} onClick={scrollToTop} />
 
@@ -82,18 +100,28 @@ export const TaskListPage = () => {
         show={showAddModal}
         title={title}
         body={body}
-        date={date}
+        deadlineDate={deadlineDate}
+        priority={priority}
         selectedTask={selectedTask}
         onChangeTitle={setTitle}
-        onChangeDate={setDate}
+        onChangeDeadlineDate={setDeadlineDate}
         onChangeBody={setBody}
+        onChangePriority={setPriority}
         onAdd={() => {
           setShowAddModal(false);
-          handleAddTask(title, body, date)
+          handleAddTask(title, body, deadlineDate, priority);
         }}
         onEdit={() => {
           setShowAddModal(false);
-          if (selectedTask) handleEditTask(selectedTask.id, title, body, date)
+          if (selectedTask)
+            handleEditTask(
+              selectedTask.id,
+              title,
+              body,
+              deadlineDate,
+              priority,
+              isComplete
+            );
         }}
         onClose={() => setShowAddModal(false)}
       />
@@ -116,5 +144,5 @@ export const TaskListPage = () => {
         }}
       />
     </Container>
-  )
+  );
 };

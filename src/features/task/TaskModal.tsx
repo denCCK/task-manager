@@ -13,10 +13,12 @@ export default function TaskModal({ task, show, onClose, onRemove }: Props) {
   return (
     <Modal show={show} onHide={onClose}>
       <Modal.Header closeButton>
-        <Modal.Title className="post-title">{task.title} от {task.date}</Modal.Title>
+        <Modal.Title className="task-title">
+          {task.title} от {task.deadlineDate}
+        </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>{task.body}</p>
+        <p className="task-title">{task.body}</p>
       </Modal.Body>
       <Modal.Footer>
         <Button variant="danger" onClick={() => onRemove(task)}>

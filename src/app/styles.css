@@ -16,6 +16,7 @@
 .toolbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 0.5rem;
   position: sticky;
   top: 1rem;
@@ -23,54 +24,94 @@
   padding: 1rem;
   border-radius: var(--bs-border-radius);
   box-shadow: var(--bs-box-shadow);
+  border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
   z-index: 100;
 }
 
-.post-list {
+.task-list {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
 }
 
-.post-item {
+.task-list-col-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+
+.task-list-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--bs-light);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow);
+  border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
   gap: 0.5rem;
-  background: var(--bs-light);
+}
+
+.task-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   padding: 1rem;
   border-radius: var(--bs-border-radius);
 }
 
-.post-header {
+.task-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: start;
   gap: 1rem;
 }
 
-.post-footer {
+.task-footer {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  align-items: end;
+  justify-content: space-between;
   gap: 1rem;
 }
 
-.post-title {
+.button-panel {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem;
+  align-items: center;
+  background-color: var(--bs-white);
+  box-shadow: var(--bs-box-shadow);
+  border-radius: var(--bs-border-radius);
+}
+
+.task-title {
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  word-break: break-all;
 }
 
-.post-title-container {
+.task-title-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 }
 
-.post-title.uppercase {
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.task-title.uppercase {
   text-transform: uppercase;
 }
 
@@ -111,4 +152,5 @@
   align-items: center;
   display: flex;
   gap: 0.5rem;
+  color: var(--bs-gray);
 }

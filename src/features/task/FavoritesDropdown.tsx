@@ -11,7 +11,9 @@ export default function FavoritesDropdown({ favorites, onSelect }: Props) {
     <Dropdown>
       <Dropdown.Toggle variant="primary">
         <i className="bi bi-star me-1"></i>Избранное{" "}
-        <Badge bg="light" text="dark">{favorites.length}</Badge>
+        <Badge bg="light" text="dark">
+          {favorites.length}
+        </Badge>
       </Dropdown.Toggle>
       <Dropdown.Menu style={{ maxWidth: "300px" }}>
         {favorites.length === 0 && (
@@ -19,7 +21,7 @@ export default function FavoritesDropdown({ favorites, onSelect }: Props) {
         )}
         {favorites.map((task) => (
           <Dropdown.Item key={task.id} onClick={() => onSelect(task)}>
-            <div className="post-title">{task.title}</div>
+            <div className="task-title">{task.title}</div>
           </Dropdown.Item>
         ))}
       </Dropdown.Menu>

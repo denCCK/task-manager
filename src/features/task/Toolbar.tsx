@@ -24,14 +24,13 @@ export default function Toolbar({
   onAddTask,
   onFavoriteSelect,
 }: Props) {
-
   return (
-    <div className="toolbar border d-flex justify-content-between align-items-center gap-2">
+    <div className="toolbar">
       <div className="d-flex gap-2 align-items-center">
         <Button
           variant="outline"
           className="p-0 border-0"
-          title="Добавить пост"
+          title="Добавить задачу"
           onClick={onAddTask}
         >
           <i className="bi bi-plus-lg icon-lg"></i>
@@ -50,7 +49,11 @@ export default function Toolbar({
           }`}
           onClick={onSortToggle}
         >
-          <i className={`bi bi-sort-down${sort === SortOrder.DATE_DESC ? "" : "-alt"} icon-lg`}></i>
+          <i
+            className={`bi bi-sort-down${
+              sort === SortOrder.DATE_DESC ? "" : "-alt"
+            } icon-lg`}
+          ></i>
         </Button>
         {sort !== "default" && (
           <Button
