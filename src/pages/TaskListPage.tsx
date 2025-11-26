@@ -70,6 +70,7 @@ export const TaskListPage = () => {
       <TaskList
         tasks={items}
         favorites={favorites}
+        sort={sort}
         onToggleFavorite={toggleFav}
         onToggleComplete={(task) => {
           handleEditTask(
